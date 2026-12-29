@@ -8,7 +8,11 @@ export const cancelled: unique symbol = Symbol('vvtui.cancel');
 
 export type Cancel = typeof cancelled;
 
-export const isCancel = (value: unknown): value is Cancel => value === cancelled;
+// oxlint-disable-next-line no-unused-vars
+export const isCancel = <T>(value: T, ..._: T extends PromiseLike<unknown> ? ['did you forget to await?'] : []): value is T & Cancel => {
+    if (value instanceof Promise) throw new Error('vvtui: isCancel got a promise, did you forget to await?');
+    return value === cancelled;
+};
 
 export interface BaseOptions<T> extends ThemeOptions {
     message: string;

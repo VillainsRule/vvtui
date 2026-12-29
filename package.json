@@ -1,6 +1,6 @@
 {
     "name": "vvtui",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "a customizable modern prompt library",
     "type": "module",
     "exports": {
@@ -17,6 +17,7 @@
         "build": "tsc",
         "check": "tsc --noEmit",
         "test": "node --import ./test/hook.ts --test 'test/*.test.ts'",
+        "prod": "tsc && npm publish",
         "prepublishOnly": "npm run build"
     },
     "devDependencies": {

@@ -104,3 +104,9 @@ test('long input wraps and still redraws from the first row', async () => {
     assert.equal(result, 'abcdefghij');
     assert.match(terminal.raw(), /\x1b\[1A\r\x1b\[J/);
 });
+
+test('isCancel rejects a promise', () => {
+    const pending = Promise.resolve('hi');
+    // @ts-expect-error
+    assert.throws(() => isCancel(pending), /did you forget to await/);
+});
