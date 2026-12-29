@@ -8,8 +8,8 @@ const choices = ['react', 'redux', 'vue'];
 
 test('confirm defaults to no and follows letters and arrows', async () => {
     assert.equal((await run(() => confirm({ message }), [keys.enter])).result, false);
-    assert.equal((await run(() => confirm({ message }), ['y', keys.enter])).result, true);
-    assert.equal((await run(() => confirm({ message }), ['y', 'n', keys.enter])).result, false);
+    assert.equal((await run(() => confirm({ message }), ['y'])).result, true);
+    assert.equal((await run(() => confirm({ message, default: true }), ['n'])).result, false);
     assert.equal((await run(() => confirm({ message }), [keys.left, keys.enter])).result, true);
 });
 
